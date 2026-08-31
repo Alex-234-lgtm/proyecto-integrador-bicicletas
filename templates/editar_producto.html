@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Editar producto</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Editar producto</h1>
+
+        <a href="{{ url_for('productos') }}">
+            Volver al inventario
+        </a>
+
+    </header>
+
+    <main>
+
+        <section>
+
+            <form method="POST">
+
+                <label for="nombre">
+                    Nombre del producto
+                </label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value="{{ producto.nombre }}"
+                    required
+                >
+
+
+                <label for="categoria">
+                    Categoría
+                </label>
+
+                <select
+                    id="categoria"
+                    name="categoria"
+                    required
+                >
+
+                    <option
+                        value="Bicicleta"
+                        {% if producto.categoria == "Bicicleta" %}
+                            selected
+                        {% endif %}
+                    >
+                        Bicicleta
+                    </option>
+
+                    <option
+                        value="Repuesto"
+                        {% if producto.categoria == "Repuesto" %}
+                            selected
+                        {% endif %}
+                    >
+                        Repuesto
+                    </option>
+
+                    <option
+                        value="Accesorio"
+                        {% if producto.categoria == "Accesorio" %}
+                            selected
+                        {% endif %}
+                    >
+                        Accesorio
+                    </option>
+
+                </select>
+
+
+                <label for="precio">
+                    Precio
+                </label>
+
+                <input
+                    type="number"
+                    id="precio"
+                    name="precio"
+                    min="0"
+                    step="0.01"
+                    value="{{ producto.precio }}"
+                    required
+                >
+
+
+                <label for="stock">
+                    Stock
+                </label>
+
+                <input
+                    type="number"
+                    id="stock"
+                    name="stock"
+                    min="0"
+                    value="{{ producto.stock }}"
+                    required
+                >
+
+
+                <button type="submit">
+                    Guardar cambios
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

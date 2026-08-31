@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Tienda de Bicicletas</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Tienda de Bicicletas</h1>
+
+        <p>
+            Sistema web para administrar productos, clientes,
+            ventas y servicios de mantenimiento.
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <section>
+
+            <h2>Menú principal</h2>
+
+            <p>
+                Seleccione el módulo que desea administrar.
+            </p>
+
+
+            <div class="menu">
+
+                <a href="{{ url_for('productos') }}">
+                    Administrar productos
+                </a>
+
+
+                <a href="{{ url_for('clientes') }}">
+                    Administrar clientes
+                </a>
+
+
+                <a href="{{ url_for('ventas') }}">
+                    Registrar ventas
+                </a>
+
+                <a href="{{ url_for('panel') }}">
+    Ver panel administrativo
+</a>
+
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

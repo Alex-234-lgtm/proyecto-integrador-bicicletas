@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Bici Control</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard">
+
+        <!-- BARRA SUPERIOR -->
+
+        <nav class="barra-superior">
+
+            <a
+                href="{{ url_for('inicio') }}"
+                class="marca"
+            >
+
+                <span class="marca-icono">
+                    🚲
+                </span>
+
+                <span>
+
+                    <strong>
+                        BICI CONTROL
+                    </strong>
+
+                    <small>
+                        Gestión integral de tienda
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('productos') }}"
+                class="boton-nuevo"
+            >
+                ＋ Nuevo registro
+            </a>
+
+        </nav>
+
+
+        <!-- CONTENIDO -->
+
+        <main class="contenido-panel">
+
+            <section class="encabezado-panel">
+
+                <p class="etiqueta-panel">
+                    PANEL ADMINISTRATIVO
+                </p>
+
+                <h1>
+                    Resumen de la tienda
+                </h1>
+
+                <p>
+                    Inventario, clientes, ventas y taller
+                    en un solo lugar.
+                </p>
+
+            </section>
+
+
+            <!-- TARJETAS DE INFORMACIÓN -->
+
+            <section class="estadisticas">
+
+                <article class="estadistica">
+
+                    <div>
+
+                        <p>Productos</p>
+
+                        <strong>
+                            {{ total_productos }}
+                        </strong>
+
+                        <small>
+                            {{ stock_total }} unidades
+                        </small>
+
+                    </div>
+
+                    <span class="estadistica-icono">
+                        📦
+                    </span>
+
+                </article>
+
+
+                <article class="estadistica">
+
+                    <div>
+
+                        <p>Clientes</p>
+
+                        <strong>
+                            {{ total_clientes }}
+                        </strong>
+
+                        <small>
+                            registrados
+                        </small>
+
+                    </div>
+
+                    <span class="estadistica-icono">
+                        👥
+                    </span>
+
+                </article>
+
+
+                <article class="estadistica">
+
+                    <div>
+
+                        <p>Ventas</p>
+
+                        <strong>
+                            ${{ ingresos_ventas }}
+                        </strong>
+
+                        <small>
+                            {{ total_ventas }} transacciones
+                        </small>
+
+                    </div>
+
+                    <span class="estadistica-icono">
+                        💲
+                    </span>
+
+                </article>
+
+
+                <article class="estadistica">
+
+                    <div>
+
+                        <p>En taller</p>
+
+                        <strong>
+                            {{ mantenimientos_activos }}
+                        </strong>
+
+                        <small>
+                            órdenes activas
+                        </small>
+
+                    </div>
+
+                    <span class="estadistica-icono">
+                        🔧
+                    </span>
+
+                </article>
+
+            </section>
+
+
+            <!-- NAVEGACIÓN DE MÓDULOS -->
+
+            <nav class="pestanas">
+
+                <a href="{{ url_for('productos') }}">
+                    Inventario
+                </a>
+
+                <a href="{{ url_for('clientes') }}">
+                    Clientes
+                </a>
+
+                <a href="{{ url_for('ventas') }}">
+                    Ventas
+                </a>
+
+                <a href="{{ url_for('mantenimientos') }}">
+                    Mantenimiento
+                </a>
+
+            </nav>
+
+
+            <!-- ACCESOS RÁPIDOS -->
+
+            <section class="modulos-panel">
+
+                <div>
+
+                    <p class="etiqueta-panel">
+                        ACCESOS RÁPIDOS
+                    </p>
+
+                    <h2>
+                        Administra tu tienda
+                    </h2>
+
+                    <p>
+                        Selecciona el módulo que deseas consultar.
+                    </p>
+
+                </div>
+
+
+                <div class="acciones-panel">
+
+                    <a href="{{ url_for('productos') }}">
+                        Ver inventario
+                    </a>
+
+                    <a href="{{ url_for('ventas') }}">
+                        Registrar venta
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

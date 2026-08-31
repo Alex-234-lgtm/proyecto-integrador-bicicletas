@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mantenimiento - Bici Control</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard pagina-modulo">
+
+        <!-- BARRA SUPERIOR -->
+
+        <nav class="barra-superior">
+
+            <a
+                href="{{ url_for('panel') }}"
+                class="marca"
+            >
+
+                <span class="marca-icono">
+                    🚲
+                </span>
+
+                <span>
+
+                    <strong>
+                        BICI CONTROL
+                    </strong>
+
+                    <small>
+                        Gestión integral de tienda
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('panel') }}"
+                class="boton-nuevo"
+            >
+                ← Volver al panel
+            </a>
+
+        </nav>
+
+
+        <main class="contenido-panel">
+
+            <!-- ENCABEZADO -->
+
+            <section class="encabezado-panel">
+
+                <p class="etiqueta-panel">
+                    TALLER
+                </p>
+
+                <h1>
+                    Mantenimiento de bicicletas
+                </h1>
+
+                <p>
+                    Registra y controla las órdenes recibidas
+                    en el taller.
+                </p>
+
+            </section>
+
+
+            <!-- MENSAJES -->
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+                {% for categoria, mensaje in mensajes %}
+
+                    <div class="mensaje {{ categoria }}">
+                        {{ mensaje }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <div class="grid-modulo">
+
+                <!-- FORMULARIO -->
+
+                <section class="formulario-modulo">
+
+                    <div class="titulo-tarjeta">
+
+                        <span class="icono-tarjeta">
+                            🔧
+                        </span>
+
+                        <div>
+
+                            <h2>
+                                Nueva orden
+                            </h2>
+
+                            <p>
+                                Ingrese los datos del servicio.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form method="POST">
+
+                        <label for="cliente">
+                            Nombre del cliente
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cliente"
+                            name="cliente"
+                            placeholder="Ejemplo: Carlos Pérez"
+                            required
+                        >
+
+
+                        <label for="bicicleta">
+                            Bicicleta
+                        </label>
+
+                        <input
+                            type="text"
+                            id="bicicleta"
+                            name="bicicleta"
+                            placeholder="Ejemplo: Trek Marlin 5"
+                            required
+                        >
+
+
+                        <label for="descripcion">
+                            Trabajo solicitado
+                        </label>
+
+                        <input
+                            type="text"
+                            id="descripcion"
+                            name="descripcion"
+                            placeholder="Ejemplo: Cambio de frenos"
+                            required
+                        >
+
+
+                        <label for="estado">
+                            Estado de la orden
+                        </label>
+
+                        <select
+                            id="estado"
+                            name="estado"
+                            required
+                        >
+
+                            <option value="Recibido">
+                                Recibido
+                            </option>
+
+                            <option value="En proceso">
+                                En proceso
+                            </option>
+
+                            <option value="Terminado">
+                                Terminado
+                            </option>
+
+                            <option value="Entregado">
+                                Entregado
+                            </option>
+
+                        </select>
+
+
+                        <label for="precio">
+                            Precio del servicio
+                        </label>
+
+                        <input
+                            type="number"
+                            id="precio"
+                            name="precio"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        >
+
+
+                        <button
+                            type="submit"
+                            class="boton-guardar"
+                        >
+                            Guardar orden
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ÓRDENES REGISTRADAS -->
+
+                <section class="tabla-modulo">
+
+                    <div class="titulo-tabla">
+
+                        <div>
+
+                            <p class="etiqueta-panel">
+                                ÓRDENES
+                            </p>
+
+                            <h2>
+                                Trabajos registrados
+                            </h2>
+
+                        </div>
+
+                        <span class="contador-registros">
+                            {{ mantenimientos|length }} órdenes
+                        </span>
+
+                    </div>
+
+
+                    <div class="contenedor-tabla">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Bicicleta</th>
+                                    <th>Trabajo</th>
+                                    <th>Estado</th>
+                                    <th>Precio</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for mantenimiento in mantenimientos %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <strong>
+                                                {{ mantenimiento.cliente }}
+                                            </strong>
+
+                                            <small class="id-registro">
+                                                Orden #{{ mantenimiento.id }}
+                                            </small>
+
+                                        </td>
+
+                                        <td>
+                                            {{ mantenimiento.bicicleta }}
+                                        </td>
+
+                                        <td>
+                                            {{ mantenimiento.descripcion }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if mantenimiento.estado == "Recibido" %}
+
+                                                <span class="estado recibido">
+                                                    Recibido
+                                                </span>
+
+                                            {% elif mantenimiento.estado == "En proceso" %}
+
+                                                <span class="estado proceso">
+                                                    En proceso
+                                                </span>
+
+                                            {% elif mantenimiento.estado == "Terminado" %}
+
+                                                <span class="estado terminado">
+                                                    Terminado
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="estado entregado">
+                                                    Entregado
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+
+                                            <strong class="total-venta">
+                                                ${{ mantenimiento.precio }}
+                                            </strong>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% else %}
+
+                                    <tr>
+
+                                        <td
+                                            colspan="5"
+                                            class="sin-registros"
+                                        >
+                                            No existen órdenes registradas.
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

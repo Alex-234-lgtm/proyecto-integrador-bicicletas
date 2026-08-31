@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Ventas - Bici Control</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard pagina-modulo">
+
+        <!-- BARRA SUPERIOR -->
+
+        <nav class="barra-superior">
+
+            <a
+                href="{{ url_for('panel') }}"
+                class="marca"
+            >
+
+                <span class="marca-icono">
+                    🚲
+                </span>
+
+                <span>
+
+                    <strong>BICI CONTROL</strong>
+
+                    <small>
+                        Gestión integral de tienda
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('panel') }}"
+                class="boton-nuevo"
+            >
+                ← Volver al panel
+            </a>
+
+        </nav>
+
+
+        <main class="contenido-panel">
+
+            <!-- ENCABEZADO -->
+
+            <section class="encabezado-panel">
+
+                <p class="etiqueta-panel">
+                    VENTAS
+                </p>
+
+                <h1>
+                    Registro de ventas
+                </h1>
+
+                <p>
+                    Registra las ventas y actualiza automáticamente
+                    el inventario.
+                </p>
+
+            </section>
+
+
+            <!-- MENSAJES -->
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+                {% for categoria, mensaje in mensajes %}
+
+                    <div class="mensaje {{ categoria }}">
+                        {{ mensaje }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <div class="grid-modulo">
+
+                <!-- FORMULARIO -->
+
+                <section class="formulario-modulo">
+
+                    <div class="titulo-tarjeta">
+
+                        <span class="icono-tarjeta">
+                            ＋
+                        </span>
+
+                        <div>
+
+                            <h2>Nueva venta</h2>
+
+                            <p>
+                                Seleccione el cliente y el producto.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if clientes and productos %}
+
+                        <form method="POST">
+
+                            <label for="cliente_id">
+                                Cliente
+                            </label>
+
+                            <select
+                                id="cliente_id"
+                                name="cliente_id"
+                                required
+                            >
+
+                                <option value="">
+                                    Seleccione un cliente
+                                </option>
+
+                                {% for cliente in clientes %}
+
+                                    <option value="{{ cliente.id }}">
+                                        {{ cliente.nombre }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+
+                            <label for="producto_id">
+                                Producto
+                            </label>
+
+                            <select
+                                id="producto_id"
+                                name="producto_id"
+                                required
+                            >
+
+                                <option value="">
+                                    Seleccione un producto
+                                </option>
+
+                                {% for producto in productos %}
+
+                                    <option value="{{ producto.id }}">
+
+                                        {{ producto.nombre }}
+                                        — ${{ producto.precio }}
+                                        — Stock: {{ producto.stock }}
+
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+
+                            <label for="cantidad">
+                                Cantidad
+                            </label>
+
+                            <input
+                                type="number"
+                                id="cantidad"
+                                name="cantidad"
+                                min="1"
+                                value="1"
+                                required
+                            >
+
+
+                            <button
+                                type="submit"
+                                class="boton-guardar"
+                            >
+                                Registrar venta
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <div class="mensaje error">
+
+                            Primero debes registrar al menos un
+                            cliente y un producto con stock.
+
+                        </div>
+
+                        <div class="enlaces-previos">
+
+                            <a href="{{ url_for('clientes') }}">
+                                Registrar cliente
+                            </a>
+
+                            <a href="{{ url_for('productos') }}">
+                                Registrar producto
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </section>
+
+
+                <!-- HISTORIAL -->
+
+                <section class="tabla-modulo">
+
+                    <div class="titulo-tabla">
+
+                        <div>
+
+                            <p class="etiqueta-panel">
+                                HISTORIAL
+                            </p>
+
+                            <h2>
+                                Ventas registradas
+                            </h2>
+
+                        </div>
+
+                        <span class="contador-registros">
+                            {{ ventas|length }} ventas
+                        </span>
+
+                    </div>
+
+
+                    <div class="contenedor-tabla">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Total</th>
+                                    <th>Fecha</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for venta in ventas %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <strong>
+                                                {{ venta.cliente }}
+                                            </strong>
+
+                                            <small class="id-registro">
+                                                Venta #{{ venta.id }}
+                                            </small>
+
+                                        </td>
+
+                                        <td>
+                                            {{ venta.producto }}
+                                        </td>
+
+                                        <td>
+                                            {{ venta.cantidad }}
+                                        </td>
+
+                                        <td>
+
+                                            <strong class="total-venta">
+                                                ${{ venta.total }}
+                                            </strong>
+
+                                        </td>
+
+                                        <td>
+                                            {{ venta.fecha.strftime(
+                                                "%d/%m/%Y %H:%M"
+                                            ) }}
+                                        </td>
+
+                                    </tr>
+
+                                {% else %}
+
+                                    <tr>
+
+                                        <td
+                                            colspan="5"
+                                            class="sin-registros"
+                                        >
+                                            No existen ventas registradas.
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

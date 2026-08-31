@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Clientes - Bici Control</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard pagina-modulo">
+
+        <!-- BARRA SUPERIOR -->
+
+        <nav class="barra-superior">
+
+            <a
+                href="{{ url_for('panel') }}"
+                class="marca"
+            >
+
+                <span class="marca-icono">
+                    🚲
+                </span>
+
+                <span>
+
+                    <strong>
+                        BICI CONTROL
+                    </strong>
+
+                    <small>
+                        Gestión integral de tienda
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('panel') }}"
+                class="boton-nuevo"
+            >
+                ← Volver al panel
+            </a>
+
+        </nav>
+
+
+        <main class="contenido-panel">
+
+            <!-- ENCABEZADO -->
+
+            <section class="encabezado-panel">
+
+                <p class="etiqueta-panel">
+                    CLIENTES
+                </p>
+
+                <h1>
+                    Administración de clientes
+                </h1>
+
+                <p>
+                    Registra y administra la información
+                    de los clientes.
+                </p>
+
+            </section>
+
+
+            <!-- MENSAJES -->
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+                {% for categoria, mensaje in mensajes %}
+
+                    <div class="mensaje {{ categoria }}">
+                        {{ mensaje }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <div class="grid-modulo">
+
+                <!-- FORMULARIO -->
+
+                <section class="formulario-modulo">
+
+                    <div class="titulo-tarjeta">
+
+                        <span class="icono-tarjeta">
+                            👤
+                        </span>
+
+                        <div>
+
+                            <h2>
+                                Nuevo cliente
+                            </h2>
+
+                            <p>
+                                Complete la información personal.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form method="POST">
+
+                        <label for="nombre">
+                            Nombre completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Ejemplo: Carlos Pérez"
+                            required
+                        >
+
+
+                        <label for="telefono">
+                            Teléfono
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            placeholder="Ejemplo: 0991234567"
+                            minlength="7"
+                            maxlength="20"
+                            required
+                        >
+
+
+                        <label for="correo">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="ejemplo@correo.com"
+                            required
+                        >
+
+
+                        <button
+                            type="submit"
+                            class="boton-guardar"
+                        >
+                            Guardar cliente
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- TABLA -->
+
+                <section class="tabla-modulo">
+
+                    <div class="titulo-tabla">
+
+                        <div>
+
+                            <p class="etiqueta-panel">
+                                DIRECTORIO
+                            </p>
+
+                            <h2>
+                                Clientes registrados
+                            </h2>
+
+                        </div>
+
+                        <span class="contador-registros">
+                            {{ clientes|length }} clientes
+                        </span>
+
+                    </div>
+
+
+                    <div class="contenedor-tabla">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Teléfono</th>
+                                    <th>Correo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for cliente in clientes %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <div class="cliente-info">
+
+                                                <span class="cliente-avatar">
+
+                                                    {{ cliente.nombre[0]|upper }}
+
+                                                </span>
+
+                                                <span>
+
+                                                    <strong>
+                                                        {{ cliente.nombre }}
+                                                    </strong>
+
+                                                    <small class="id-registro">
+                                                        ID: {{ cliente.id }}
+                                                    </small>
+
+                                                </span>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+                                            {{ cliente.telefono }}
+                                        </td>
+
+                                        <td>
+                                            {{ cliente.correo }}
+                                        </td>
+
+                                        <td>
+
+                                            <span class="estado disponible">
+                                                Registrado
+                                            </span>
+
+                                        </td>
+
+                                        <td class="acciones-tabla">
+
+                                            <a
+                                                href="{{ url_for(
+                                                    'editar_cliente',
+                                                    id=cliente.id
+                                                ) }}"
+                                            >
+                                                Editar
+                                            </a>
+
+
+                                            <form
+                                                method="POST"
+                                                action="{{ url_for(
+                                                    'eliminar_cliente',
+                                                    id=cliente.id
+                                                ) }}"
+                                            >
+
+                                                <button
+                                                    type="submit"
+                                                    onclick="return confirm(
+                                                        '¿Deseas eliminar este cliente?'
+                                                    );"
+                                                >
+                                                    Eliminar
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% else %}
+
+                                    <tr>
+
+                                        <td
+                                            colspan="5"
+                                            class="sin-registros"
+                                        >
+                                            No existen clientes registrados.
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
