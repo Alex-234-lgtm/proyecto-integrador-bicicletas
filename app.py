@@ -288,14 +288,16 @@ def ventas():
 
             return redirect(url_for("ventas"))
 
-        total = producto.precio * cantidad
-
+        
         nueva_venta = Venta(
-            cliente=cliente.nombre,
-            producto=producto.nombre,
-            cantidad=cantidad,
-            total=total
-        )
+           cliente=cliente.nombre,
+           producto=producto.nombre,
+           cantidad=cantidad,
+           total=producto.precio * cantidad,
+           cliente_id=cliente.id,
+           producto_id=producto.id
+)
+        
 
         producto.stock = producto.stock - cantidad
 
